@@ -113,11 +113,20 @@
 
 
 
-/* Visibility fix: keep the technical Triposome diagram bright and readable
-   against the dark website theme. */
-.tech-visual img {
+/* FINAL FIX — Triposome source diagram must render at full brightness.
+   The generic technical-image rule above uses mix-blend-mode:multiply,
+   which darkens white image backgrounds against the dark page. */
+.tech-visual {
+  background: #202020 !important;
+}
+.tech-visual > img {
+  display: block !important;
   mix-blend-mode: normal !important;
   opacity: 1 !important;
-  filter: none !important;
-  background: #fff !important;
+  filter: brightness(1.08) contrast(1.12) saturate(1.08) !important;
+  background: #ffffff !important;
+  isolation: isolate !important;
+  padding: 18px !important;
+  border: 1px solid #e5e5e5 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18) !important;
 }
