@@ -25,12 +25,12 @@
 
   const products = {
     hair: [
-      {name:'Minoxidil topical solution',type:'TOPICAL SOLUTION',strength:'2% · 5% · 10% w/v',detail:'Concentrations grouped as one formulation family.',pack:'bottle',image:'assets/minoxidil-product.jpg',imageAlt:'Minoxidil topical solution bottle with applicator'},
-      {name:'Minoxidil + Finasteride solution',type:'TOPICAL SOLUTION',strength:'Minoxidil 2% / 5% / 10% + Finasteride 0.1%',detail:'Concentrations grouped as one formulation family.',pack:'dropper'},
+      {name:'Minoxidil topical solution',type:'TOPICAL SOLUTION',strength:'2% · 5% · 10% w/v',detail:'Concentrations grouped as one formulation family.',pack:'bottle',image:'assets/minoxidil-bottle.jpg',imageAlt:'Minoxidil topical solution bottle'},
+      {name:'Minoxidil + Finasteride solution',type:'TOPICAL SOLUTION',strength:'Minoxidil 2% / 5% / 10% + Finasteride 0.1%',detail:'Concentrations grouped as one formulation family.',pack:'dropper',image:'assets/minoxidil-bottle.jpg',imageAlt:'Minoxidil topical solution bottle'},
       {name:'Ketoconazole microbeads',type:'SHAMPOO / SUSPENSION',strength:'Ketoconazole 2% w/v',detail:'Microbeads formulation listed in the source portfolio.',pack:'shampoo',image:'assets/shampoo-bottle.svg',imageAlt:'Illustrative Triposome hair shampoo bottle'},
       {name:'Caffeinated hair shampoo',type:'HAIR CLEANSER',strength:'Caffeinated shampoo concept',detail:'Comb-applicator concept mentioned in the source material.',pack:'shampoo',image:'assets/shampoo-bottle.svg',imageAlt:'Illustrative Triposome hair shampoo bottle'},
       {name:'Caffeinated hair serum',type:'HAIR SERUM',strength:'Caffeinated serum concept',detail:'Formulation concept listed in the supplied portfolio.',pack:'dropper',image:'assets/hair-serum-product.jpg',imageAlt:'Amber glass hair serum dropper bottle'},
-      {name:'Hair booster serum',type:'HAIR SERUM',strength:'Novel + natural serum concept',detail:'Scalp and hair-care concept described in the source.',pack:'dropper'}
+      {name:'Hair booster serum',type:'HAIR SERUM',strength:'Novel + natural serum concept',detail:'Scalp and hair-care concept described in the source.',pack:'dropper',image:'assets/hair-serum-bottle.jpg',imageAlt:'Hair booster serum bottle'}
     ],
     skin: [
       {name:'Luliconazole cream',type:'TOPICAL CREAM',strength:'Luliconazole 1% w/v',detail:'Antifungal cream concept listed in the source portfolio.',pack:'jar'},
