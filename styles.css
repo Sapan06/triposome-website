@@ -110,3 +110,14 @@
 @media(max-width:560px) {
   .tech-visual img, .science-image img, .follicle-band img, .evidence-card > img, .visual-grid img { padding: 10px; }
 }
+
+
+
+/* Visibility fix: keep the technical Triposome diagram bright and readable
+   against the dark website theme. */
+.tech-visual img {
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  filter: none !important;
+  background: #fff !important;
+}
