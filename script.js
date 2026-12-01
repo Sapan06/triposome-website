@@ -25,11 +25,11 @@
 
   const products = {
     hair: [
-      {name:'Minoxidil topical solution',type:'TOPICAL SOLUTION',strength:'2% · 5% · 10% w/v',detail:'Concentrations grouped as one formulation family.',pack:'bottle'},
+      {name:'Minoxidil topical solution',type:'TOPICAL SOLUTION',strength:'2% · 5% · 10% w/v',detail:'Concentrations grouped as one formulation family.',pack:'bottle',image:'assets/minoxidil-product.jpg',imageAlt:'Minoxidil topical solution bottle with applicator'},
       {name:'Minoxidil + Finasteride solution',type:'TOPICAL SOLUTION',strength:'Minoxidil 2% / 5% / 10% + Finasteride 0.1%',detail:'Concentrations grouped as one formulation family.',pack:'dropper'},
-      {name:'Ketoconazole microbeads',type:'SHAMPOO / SUSPENSION',strength:'Ketoconazole 2% w/v',detail:'Microbeads formulation listed in the source portfolio.',pack:'shampoo'},
-      {name:'Caffeinated hair shampoo',type:'HAIR CLEANSER',strength:'Caffeinated shampoo concept',detail:'Comb-applicator concept mentioned in the source material.',pack:'shampoo'},
-      {name:'Caffeinated hair serum',type:'HAIR SERUM',strength:'Caffeinated serum concept',detail:'Formulation concept listed in the supplied portfolio.',pack:'dropper'},
+      {name:'Ketoconazole microbeads',type:'SHAMPOO / SUSPENSION',strength:'Ketoconazole 2% w/v',detail:'Microbeads formulation listed in the source portfolio.',pack:'shampoo',image:'assets/shampoo-bottle.svg',imageAlt:'Illustrative Triposome hair shampoo bottle'},
+      {name:'Caffeinated hair shampoo',type:'HAIR CLEANSER',strength:'Caffeinated shampoo concept',detail:'Comb-applicator concept mentioned in the source material.',pack:'shampoo',image:'assets/shampoo-bottle.svg',imageAlt:'Illustrative Triposome hair shampoo bottle'},
+      {name:'Caffeinated hair serum',type:'HAIR SERUM',strength:'Caffeinated serum concept',detail:'Formulation concept listed in the supplied portfolio.',pack:'dropper',image:'assets/hair-serum-product.jpg',imageAlt:'Amber glass hair serum dropper bottle'},
       {name:'Hair booster serum',type:'HAIR SERUM',strength:'Novel + natural serum concept',detail:'Scalp and hair-care concept described in the source.',pack:'dropper'}
     ],
     skin: [
@@ -50,7 +50,7 @@
   const safe = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   function card(product) {
     return `<article class="product-card">
-      <div class="packshot" aria-hidden="true"><div class="pack ${safe(product.pack)}"><div class="pack-cap"></div><div class="pack-body"><span class="pack-brand">TRIPOSOME™</span><span class="pack-line"></span><b>${safe(product.type)}</b><small>${safe(product.strength)}</small><span class="pack-label">ILLUSTRATIVE</span></div></div></div>
+      <div class="packshot">${product.image ? `<img class="product-photo" loading="lazy" decoding="async" src="${safe(product.image)}" alt="${safe(product.imageAlt || product.name)}">` : `<div class="pack ${safe(product.pack)}" aria-hidden="true"><div class="pack-cap"></div><div class="pack-body"><span class="pack-brand">TRIPOSOME™</span><span class="pack-line"></span><b>${safe(product.type)}</b><small>${safe(product.strength)}</small><span class="pack-label">ILLUSTRATIVE</span></div></div>`}</div>
       <div class="product-info"><span class="product-type">${safe(product.type)}</span><h3>${safe(product.name)}</h3><p class="product-strength">${safe(product.strength)}</p><p>${safe(product.detail)}</p></div>
     </article>`;
   }
