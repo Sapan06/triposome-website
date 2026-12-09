@@ -25,21 +25,21 @@
 
   const products = {
     hair: [
-      {name:'Minoxidil topical solution',type:'TOPICAL SOLUTION',strength:'2% · 5% · 10% w/v',detail:'This card groups the listed concentrations into one formulation family.',pack:'bottle',image:'assets/procraft-minoxidil-topical-labelled.png',imageAlt:'Illustrative Minoxidil topical solution bottle, 2%, 5% and 10% w/v'},
-      {name:'Minoxidil + Finasteride solution',type:'TOPICAL SOLUTION',strength:'Minoxidil 2% / 5% / 10% + Finasteride 0.1%',detail:'This card groups the listed concentrations into one formulation family.',pack:'dropper',image:'assets/procraft-minoxidil-finasteride-labelled.png',imageAlt:'Illustrative Minoxidil plus Finasteride solution bottle'},
-      {name:'Ketoconazole microbeads',type:'SHAMPOO / SUSPENSION',strength:'Ketoconazole 2% w/v',detail:'The source portfolio lists this microbeads formulation.',pack:'shampoo',image:'assets/procraft-ketoconazole-microbeads-labelled.png',imageAlt:'Illustrative Ketoconazole microbeads shampoo bottle'},
-      {name:'Caffeinated hair shampoo',type:'HAIR CLEANSER',strength:'Caffeinated shampoo concept',detail:'The source material mentions a comb-applicator concept.',pack:'shampoo',image:'assets/procraft-caffeinated-hair-shampoo-labelled.png',imageAlt:'Illustrative caffeinated hair shampoo bottle'},
-      {name:'Caffeinated hair serum',type:'HAIR SERUM',strength:'Caffeinated serum concept',detail:'The supplied portfolio lists this formulation concept.',pack:'dropper',image:'assets/procraft-caffeinated-hair-serum-labelled.png',imageAlt:'Illustrative caffeinated hair serum dropper bottle'},
-      {name:'Hair booster serum',type:'HAIR SERUM',strength:'Novel + natural serum concept',detail:'The source describes this scalp and hair-care concept.',pack:'dropper',image:'assets/procraft-hair-booster-serum.png',imageAlt:'Illustrative amber glass hair booster serum bottle'}
+      {name:'Minoxidil topical solution',type:'TOPICAL SOLUTION',strength:'2% · 5% · 10% w/v',detail:'Choose the concentration that matches your formulation requirements.',pack:'bottle',image:'assets/procraft-minoxidil-topical-labelled.png',imageAlt:'Illustrative Minoxidil topical solution bottle, 2%, 5% and 10% w/v'},
+      {name:'Minoxidil + Finasteride solution',type:'TOPICAL SOLUTION',strength:'Minoxidil 2% / 5% / 10% + Finasteride 0.1%',detail:'Choose the concentration that matches your formulation requirements.',pack:'dropper',image:'assets/procraft-minoxidil-finasteride-labelled.png',imageAlt:'Illustrative Minoxidil plus Finasteride solution bottle'},
+      {name:'Ketoconazole microbeads',type:'SHAMPOO / SUSPENSION',strength:'Ketoconazole 2% w/v',detail:'The portfolio includes this microbeads formulation.',pack:'shampoo',image:'assets/procraft-ketoconazole-microbeads-labelled.png',imageAlt:'Illustrative Ketoconazole microbeads shampoo bottle'},
+      {name:'Caffeinated hair shampoo',type:'HAIR CLEANSER',strength:'Caffeinated shampoo concept',detail:'The portfolio also explores a comb-applicator concept.',pack:'shampoo',image:'assets/procraft-caffeinated-hair-shampoo-labelled.png',imageAlt:'Illustrative caffeinated hair shampoo bottle'},
+      {name:'Caffeinated hair serum',type:'HAIR SERUM',strength:'Caffeinated serum concept',detail:'The portfolio includes this formulation concept.',pack:'dropper',image:'assets/procraft-caffeinated-hair-serum-labelled.png',imageAlt:'Illustrative caffeinated hair serum dropper bottle'},
+      {name:'Hair booster serum',type:'HAIR SERUM',strength:'Novel + natural serum concept',detail:'Explore this scalp and hair-care concept.',pack:'dropper',image:'assets/procraft-hair-booster-serum.png',imageAlt:'Illustrative amber glass hair booster serum bottle'}
     ],
     skin: [
-      {name:'Luliconazole cream',type:'TOPICAL CREAM',strength:'Luliconazole 1% w/v',detail:'Antifungal cream concept listed in the source portfolio.',pack:'jar'},
-      {name:'Luliconazole lotion',type:'TOPICAL LOTION',strength:'Luliconazole 1% w/v',detail:'Antifungal lotion concept listed in the source portfolio.',pack:'bottle'},
-      {name:'Glycolic acid + urea lotion',type:'TOPICAL LOTION',strength:'Glycolic acid 15% + Urea 10%',detail:'Exfoliating and skin-care formulation concept.',pack:'bottle'},
-      {name:'Glycolic acid + urea cream',type:'TOPICAL CREAM',strength:'Glycolic acid 15% + Urea 10%',detail:'Moisturising and exfoliating foot-care concept.',pack:'jar'},
-      {name:'Kojic dipalmitate cream',type:'TOPICAL CREAM',strength:'Kojic dipalmitate 2% w/v',detail:'Cream concept listed in the supplied portfolio.',pack:'jar'},
-      {name:'Intense moisturising cream',type:'MOISTURISING CREAM',strength:'Moisturiser formulation concept',detail:'The supplied source describes this moisturiser as paraben-free.',pack:'jar'},
-      {name:'Skin depigmentation cream',type:'TOPICAL CREAM',strength:'Skin-care formulation concept',detail:'Source associates this concept with pigmentation concerns.',pack:'jar'}
+      {name:'Luliconazole cream',type:'TOPICAL CREAM',strength:'Luliconazole 1% w/v',detail:'The portfolio includes this antifungal cream concept.',pack:'jar'},
+      {name:'Luliconazole lotion',type:'TOPICAL LOTION',strength:'Luliconazole 1% w/v',detail:'The portfolio includes this antifungal lotion concept.',pack:'bottle'},
+      {name:'Glycolic acid + urea lotion',type:'TOPICAL LOTION',strength:'Glycolic acid 15% + Urea 10%',detail:'A formulation concept for exfoliating and skin care.',pack:'bottle'},
+      {name:'Glycolic acid + urea cream',type:'TOPICAL CREAM',strength:'Glycolic acid 15% + Urea 10%',detail:'A formulation concept for moisturising and exfoliating foot care.',pack:'jar'},
+      {name:'Kojic dipalmitate cream',type:'TOPICAL CREAM',strength:'Kojic dipalmitate 2% w/v',detail:'The portfolio includes this cream concept.',pack:'jar'},
+      {name:'Intense moisturising cream',type:'MOISTURISING CREAM',strength:'Moisturiser formulation concept',detail:'This moisturiser concept is paraben-free, according to the source.',pack:'jar'},
+      {name:'Skin depigmentation cream',type:'TOPICAL CREAM',strength:'Skin-care formulation concept',detail:'This concept addresses skin pigmentation concerns.',pack:'jar'}
     ],
     baby: [],
     hygiene: []
@@ -59,7 +59,7 @@
     const items = products[category] || [];
     if (!items.length) {
       const label = category === 'baby' ? 'Baby care' : 'Hygiene';
-      grid.innerHTML = `<div class="empty-products"><h3>${label} products are not listed yet</h3><p>The supplied portfolio does not provide approved product details for this category. Add this section when those details become available.</p></div>`;
+      grid.innerHTML = `<div class="empty-products"><h3>${label} products are not listed yet</h3><p>The portfolio does not yet include approved product details for this category. Add products here when those details become available.</p></div>`;
     } else {
       grid.innerHTML = items.map(card).join('');
     }
