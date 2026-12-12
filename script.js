@@ -42,23 +42,29 @@
       {name:'Skin depigmentation cream',type:'TOPICAL CREAM',strength:'Skin-care formulation concept',detail:'This concept addresses skin pigmentation concerns.',pack:'jar'}
     ],
     baby: [
-      {name:'Dexpanthenol 5% cream',type:'BABY CARE · COSMETIC',strength:'Dexpanthenol 5% · Shea butter · Allantoin',detail:'The supplied product brief describes a Provitamin B5 moisturiser for dry, rough, scaly or itchy skin and minor skin irritation. It also lists skin-pH support and soothing properties.',pack:'jar'},
-      {name:'Zinc Oxide 10% cream',type:'BABY CARE · COSMETIC',strength:'Zinc Oxide 10% · Aloe vera extract · Squalene · Jojoba oil',detail:'The supplied brief describes a protective skin barrier cream with hydrating and soothing properties. It lists support for maintaining the skin’s natural pH.',pack:'jar'},
-      {name:'Gamma-Linolenic Acid lotion & cream',type:'BABY CARE · COSMETIC',strength:'Gamma-Linolenic Acid (GLA) 0.5% w/w · D-Panthenol · Safflower oil',detail:'The source describes this formulation for soothing dry, irritated and dermatitis-affected skin while supporting overall skin texture. Lotion and cream formats are listed.',pack:'bottle'},
-      {name:'Fusidic Acid 2% + Hydrocortisone 1% cream',type:'PHARMA PRODUCT',strength:'Fusidic Acid 2% · Hydrocortisone 1%',detail:'The supplied document lists this as a pharmaceutical product for inflammatory skin conditions with a secondary bacterial infection. Use only under appropriate medical direction.',pack:'jar'}
+      {name:'Dexpanthenol 5% cream',type:'BABY CARE · COSMETIC',strength:'Dexpanthenol 5%',ingredients:['Dexpanthenol 5%','Shea butter','Allantoin'],highlights:['Helps moisturise dry, rough, scaly and itchy skin','Helps address minor skin irritation','The brief lists support for maintaining the skin’s natural pH at 5.5','Suitable for all skin types'],detail:'The supplied product brief describes a Provitamin B5 moisturiser for dry, rough, scaly or itchy skin and minor skin irritation. It also lists skin-pH support and soothing properties.',pack:'jar'},
+      {name:'Zinc Oxide 10% cream',type:'BABY CARE · COSMETIC',strength:'Zinc Oxide 10%',ingredients:['Zinc Oxide','Aloe vera extract','Squalene','Jojoba oil'],highlights:['Provides a protective barrier to the skin','Aloe vera extract acts as a hydrating and anti-inflammatory agent, as described in the brief','Helps skin regain its original complexion and smoothness','The brief lists support for maintaining the skin’s natural pH at 6','Suitable for all skin types','Helps protect and soothe skin from irritation'],detail:'The supplied brief describes a protective skin barrier cream with hydrating and soothing properties. It lists support for maintaining the skin’s natural pH.',pack:'jar'},
+      {name:'Gamma-Linolenic Acid lotion & cream',type:'BABY CARE · COSMETIC',strength:'Gamma-Linolenic Acid (GLA) 0.5% w/w',ingredients:['Gamma-Linolenic Acid (GLA) 0.5% w/w','D-Panthenol','Safflower oil'],highlights:['The brief describes a soothing formulation for dry and irritated skin','The brief identifies dermatitis-affected skin as an intended concern','Supports overall skin texture, as described in the source'],detail:'The source describes this formulation for soothing dry, irritated and dermatitis-affected skin while supporting overall skin texture. Lotion and cream formats are listed.',pack:'bottle'},
+      {name:'Fusidic Acid 2% + Hydrocortisone 1% cream',type:'PHARMA PRODUCT',strength:'Fusidic Acid 2% + Hydrocortisone 1%',ingredients:['Fusidic Acid 2%','Hydrocortisone 1%'],highlights:['The supplied document lists this for inflammatory skin conditions with a secondary bacterial infection'],detail:'The supplied document lists this as a pharmaceutical product for inflammatory skin conditions with a secondary bacterial infection. Use only under appropriate medical direction.',pack:'jar'}
     ],
     hygiene: [
-      {name:'Hygiene wash',type:'WOMEN’S INTIMATE HYGIENE · COSMETIC',strength:'pH-balanced · Formulated around pH 3.5',detail:'The supplied brief describes a soap-free wash designed to help maintain the intimate area’s natural acidic environment. Listed example ingredients include lactic acid, sea buckthorn oil and tea tree oil.',pack:'bottle'}
+      {name:'Hygiene wash',type:'WOMEN’S INTIMATE HYGIENE · COSMETIC',strength:'pH-balanced · Formulated around pH 3.5',ingredients:['Lactic acid','Sea buckthorn oil','Tea tree oil'],highlights:['Soap-free formulation','Designed to help maintain the intimate area’s natural acidic environment','The supplied brief describes the formula as helping prevent dryness, irritation and odour'],detail:'The supplied brief describes a soap-free wash designed to help maintain the intimate area’s natural acidic environment. Listed example ingredients include lactic acid, sea buckthorn oil and tea tree oil.',pack:'bottle'}
     ]
   };
   const grid = document.getElementById('product-grid');
   const tabs = [...document.querySelectorAll('.category-tab')];
   const panel = document.getElementById('product-panel');
   const safe = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  function card(product) {
-    return `<article class="product-card">
-      <div class="packshot">${product.image ? `<img class="product-photo" loading="lazy" decoding="async" src="${safe(product.image)}" alt="${safe(product.imageAlt || product.name)}">` : `<div class="pack ${safe(product.pack)}" aria-hidden="true"><div class="pack-cap"></div><div class="pack-body"><span class="pack-brand">TRIPOSOME™</span><span class="pack-line"></span><b>${safe(product.type)}</b><small>${safe(product.strength)}</small><span class="pack-label">ILLUSTRATIVE</span></div></div>`}</div>
-      <div class="product-info"><span class="product-type">${safe(product.type)}</span><h3>${safe(product.name)}</h3><p class="product-strength">${safe(product.strength)}</p><p>${safe(product.detail)}</p></div>
+  function card(product, index) {
+    const ingredients = Array.isArray(product.ingredients) && product.ingredients.length
+      ? `<div class="product-content-block"><span class="content-label">FORMULATION HIGHLIGHTS</span><ul class="product-highlights">${product.highlights.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div>`
+      : '';
+    const ingredientList = Array.isArray(product.ingredients) && product.ingredients.length
+      ? `<div class="ingredient-list" aria-label="Listed ingredients">${product.ingredients.map(item => `<span>${safe(item)}</span>`).join('')}</div>`
+      : '';
+    return `<article class="product-card text-product-card">
+      <div class="product-card-top"><span class="product-index">${String(index + 1).padStart(2, '0')}</span><span class="product-type">${safe(product.type)}</span></div>
+      <div class="product-info"><h3>${safe(product.name)}</h3><p class="product-strength">${safe(product.strength)}</p>${ingredientList}<p class="product-description">${safe(product.detail)}</p>${ingredients}</div>
     </article>`;
   }
   function render(category) {
@@ -68,7 +74,7 @@
       const label = category === 'baby' ? 'Baby care' : 'Hygiene';
       grid.innerHTML = `<div class="empty-products"><h3>${label} products are not listed yet</h3><p>Add product details here when the approved portfolio information becomes available.</p></div>`;
     } else {
-      grid.innerHTML = items.map(card).join('');
+      grid.innerHTML = items.map((product, index) => card(product, index)).join('');
     }
     tabs.forEach(tab => {
       const active = tab.dataset.category === category;
