@@ -41,8 +41,15 @@
       {name:'Intense moisturising cream',type:'MOISTURISING CREAM',strength:'Moisturiser formulation concept',detail:'This moisturiser concept is paraben-free, according to the source.',pack:'jar'},
       {name:'Skin depigmentation cream',type:'TOPICAL CREAM',strength:'Skin-care formulation concept',detail:'This concept addresses skin pigmentation concerns.',pack:'jar'}
     ],
-    baby: [],
-    hygiene: []
+    baby: [
+      {name:'Dexpanthenol 5% cream',type:'BABY CARE · COSMETIC',strength:'Dexpanthenol 5% · Shea butter · Allantoin',detail:'The supplied product brief describes a Provitamin B5 moisturiser for dry, rough, scaly or itchy skin and minor skin irritation. It also lists skin-pH support and soothing properties.',pack:'jar'},
+      {name:'Zinc Oxide 10% cream',type:'BABY CARE · COSMETIC',strength:'Zinc Oxide 10% · Aloe vera extract · Squalene · Jojoba oil',detail:'The supplied brief describes a protective skin barrier cream with hydrating and soothing properties. It lists support for maintaining the skin’s natural pH.',pack:'jar'},
+      {name:'Gamma-Linolenic Acid lotion & cream',type:'BABY CARE · COSMETIC',strength:'Gamma-Linolenic Acid (GLA) 0.5% w/w · D-Panthenol · Safflower oil',detail:'The source describes this formulation for soothing dry, irritated and dermatitis-affected skin while supporting overall skin texture. Lotion and cream formats are listed.',pack:'bottle'},
+      {name:'Fusidic Acid 2% + Hydrocortisone 1% cream',type:'PHARMA PRODUCT',strength:'Fusidic Acid 2% · Hydrocortisone 1%',detail:'The supplied document lists this as a pharmaceutical product for inflammatory skin conditions with a secondary bacterial infection. Use only under appropriate medical direction.',pack:'jar'}
+    ],
+    hygiene: [
+      {name:'Hygiene wash',type:'WOMEN’S INTIMATE HYGIENE · COSMETIC',strength:'pH-balanced · Formulated around pH 3.5',detail:'The supplied brief describes a soap-free wash designed to help maintain the intimate area’s natural acidic environment. Listed example ingredients include lactic acid, sea buckthorn oil and tea tree oil.',pack:'bottle'}
+    ]
   };
   const grid = document.getElementById('product-grid');
   const tabs = [...document.querySelectorAll('.category-tab')];
@@ -59,7 +66,7 @@
     const items = products[category] || [];
     if (!items.length) {
       const label = category === 'baby' ? 'Baby care' : 'Hygiene';
-      grid.innerHTML = `<div class="empty-products"><h3>${label} products are not listed yet</h3><p>The portfolio does not yet include approved product details for this category. Add products here when those details become available.</p></div>`;
+      grid.innerHTML = `<div class="empty-products"><h3>${label} products are not listed yet</h3><p>Add product details here when the approved portfolio information becomes available.</p></div>`;
     } else {
       grid.innerHTML = items.map(card).join('');
     }
